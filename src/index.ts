@@ -1,6 +1,11 @@
 import mogoose from "mongoose"
 import express from "express"
 import { userRoutes } from "./routes/userRoutes";
+import { StudentRoutes } from "./routes/studentRoutes";
+import { PrismaClient } from "@prisma/client";
+
+let prisma = new PrismaClient()
+export default prisma
 require("dotenv").config();
 
 const app = express();
@@ -8,6 +13,7 @@ const app = express();
 app.use(express.json());
 
 app.use("/api/v1", userRoutes);
+app.use("/api/v1", StudentRoutes);
 
 const DATABASE_URL = process.env.DATABASE_URL;
 

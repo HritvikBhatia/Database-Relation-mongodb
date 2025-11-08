@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "course" ALTER COLUMN "startingFrom" SET DEFAULT CURRENT_TIMESTAMP;
